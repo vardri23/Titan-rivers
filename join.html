@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Join us — TITAN-Rivers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero" data-screen-label="Join / Hero">
+    <div class="container page-hero__inner">
+      <span class="eyebrow">Join us</span>
+      <h1>There's a place for you in the network</h1>
+      <p>Whether you fly TIR surveys, manage a watershed, or fund restoration — tell us about your work and we'll be in touch about joining.</p>
+    </div>
+  </section>
+
+  <section class="section bg-surface">
+    <div class="container" style="max-width:760px">
+      <div class="form-card reveal">
+        <form id="join-form" novalidate>
+          <div class="field--row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required placeholder="Jane Rivers" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="jane@institution.org" />
+            </div>
+          </div>
+          <div class="field--row">
+            <div class="field">
+              <label for="institution">Institution</label>
+              <input id="institution" name="institution" type="text" required placeholder="University / agency / council" />
+            </div>
+            <div class="field">
+              <label for="country">Country</label>
+              <select id="country" name="country" required>
+                <option value="" disabled selected>Select…</option>
+                <option>Canada</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+                <option>France</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="rivers">Rivers you work on</label>
+            <input id="rivers" name="rivers" type="text" placeholder="e.g. Restigouche, Miramichi" />
+          </div>
+          <div class="field">
+            <label for="interest">Your interest in joining</label>
+            <textarea id="interest" name="interest" placeholder="Tell us about your work with thermal imagery, rivers, or restoration…"></textarea>
+          </div>
+          <button type="submit" class="btn btn--dark" style="width:100%; justify-content:center">Send introduction</button>
+          <p class="form-note" style="text-align:center; margin-top:14px">We read every message. Expect a reply within a week.</p>
+        </form>
+
+        <div class="form-success" id="form-success">
+          <div class="form-success__mark">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2 class="h3" style="margin-bottom:8px">Thanks — we've got it.</h2>
+          <p class="lede" style="margin-inline:auto">We'll be in touch about bringing you and your rivers into the network.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/site.js"></script>
+<script>
+  (function () {
+    var form = document.getElementById("join-form");
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true;
+      ["name", "email", "institution", "country"].forEach(function (id) {
+        var el = document.getElementById(id);
+        var valid = el.value.trim() !== "" && (id !== "email" || /.+@.+\..+/.test(el.value));
+        el.style.borderColor = valid ? "" : "#c0392b";
+        if (!valid) ok = false;
+      });
+      if (!ok) return;
+      form.style.display = "none";
+      document.getElementById("form-success").classList.add("show");
+    });
+    // clear error border on input
+    form.querySelectorAll("input,select").forEach(function (el) {
+      el.addEventListener("input", function () { el.style.borderColor = ""; });
+    });
+  })();
+</script>
+<div id="tweaks-root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="assets/tweaks-panel.jsx"></script>
+<script type="text/babel" src="assets/tweaks-app.jsx"></script>
+</body>
+</html>

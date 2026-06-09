@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About — TITAN-Rivers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero" data-screen-label="About / Hero">
+    <div class="container page-hero__inner">
+      <span class="eyebrow">About</span>
+      <h1>An international working group for thermal river science</h1>
+      <p>TITAN-Rivers brings together researchers, agencies, and watershed managers across four countries to standardize how we find and protect the cold water that keeps salmon alive.</p>
+    </div>
+  </section>
+
+  <section class="section bg-paper">
+    <div class="container two-col">
+      <div class="prose reveal">
+        <span class="eyebrow">Mission</span>
+        <h2 class="h2">Make the invisible visible</h2>
+        <p>Rivers are warming faster than the species that depend on them can adapt. The cold-water refuges that buffer that warming — groundwater seeps, tributary plumes, deep pools — are largely invisible from the bank and absent from most management maps.</p>
+        <p>We use thermal infrared imagery to map those refuges at watershed scale, classify which ones are functional, and turn that picture into restoration priorities and a shared evidence base for climate-resilient river management.</p>
+      </div>
+      <div class="prose reveal">
+        <span class="eyebrow">How to cite</span>
+        <h2 class="h2">Citing the network</h2>
+        <p>Please cite datasets and protocols as TITAN-Rivers (Thermal Imaging Trans-Atlantic Network for Rivers), with the contributing institution and survey year.</p>
+        <div class="ph" style="padding:18px 20px; justify-content:flex-start; text-align:left; font-family:var(--mono); font-size:0.82rem; color:var(--ink); background:var(--surface); border-style:solid">
+          TITAN-Rivers (2026). <em>Cold-water refuge survey — [River], [Year].</em> rivertemperature.com
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-surface">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">History</span>
+        <h2 class="h2">From a single flight to a trans-Atlantic network</h2>
+      </div>
+      <div class="two-col" style="margin-top:42px; align-items:start">
+        <div class="timeline reveal">
+          <div class="tl-item" style="--accent:var(--purple)">
+            <span class="tl-year">2023</span>
+            <h3 class="h3">Founded</h3>
+            <p>Canadian and US researchers formalize a shared protocol for helicopter TIR surveys after parallel work on the Restigouche and Narraguagus.</p>
+          </div>
+          <div class="tl-item" style="--accent:var(--indigo)">
+            <span class="tl-year">2024</span>
+            <h3 class="h3">Workshop 1 — TIR 101, Maine</h3>
+            <p>First training workshop establishes common calibration, logger placement, and cold-water patch classification standards across the network.</p>
+          </div>
+          <div class="tl-item" style="--accent:var(--teal)">
+            <span class="tl-year">2025</span>
+            <h3 class="h3">Workshop 2 — Fredericton</h3>
+            <p>The network expands to include UK and French partners; data-sharing and the public survey map are agreed.</p>
+          </div>
+          <div class="tl-item" style="--accent:var(--green)">
+            <span class="tl-year">2026</span>
+            <h3 class="h3">Open data map launches</h3>
+            <p>Hundreds of surveyed rivers across four countries published on a single map at rivertemperature.com.</p>
+          </div>
+        </div>
+        <div class="prose reveal">
+          <span class="eyebrow">Governance</span>
+          <h2 class="h2">How we work</h2>
+          <p>TITAN-Rivers is a working group, not an institution. Participating organizations contribute surveys, methods, and review under a shared protocol, and retain ownership of their own data.</p>
+          <ul>
+            <li>A rotating steering group coordinates protocol updates and the annual workshop.</li>
+            <li>Methods and classification standards are versioned and published openly.</li>
+            <li>Indigenous governments and watershed councils participate as full partners on their territories.</li>
+            <li>Data is shared under agreed terms, with attribution to the surveying institution.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="container cta__inner reveal">
+      <h2 class="h2">Want to bring your watershed into the network?</h2>
+      <p>We help new partners run their first TIR survey to the shared standard.</p>
+      <a class="btn btn--yellow" href="join.html">Get in touch</a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/site.js"></script>
+<div id="tweaks-root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="assets/tweaks-panel.jsx"></script>
+<script type="text/babel" src="assets/tweaks-app.jsx"></script>
+</body>
+</html>

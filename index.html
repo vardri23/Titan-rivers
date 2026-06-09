@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TITAN-Rivers — Cold water saves salmon. We map where it hides.</title>
+<meta name="description" content="An international working group using thermal infrared imagery to locate cold-water refuges and build climate-resilient rivers." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div id="site-nav"></div>
+
+<main>
+  <!-- ===== Section A — Hero ===== -->
+  <section class="hero" data-screen-label="Home / Hero">
+    <div class="hero__scan"></div>
+    <div class="container hero__inner">
+      <span class="eyebrow eyebrow--light">Thermal Imaging Trans-Atlantic Network for Rivers</span>
+      <h1 class="h1">Cold water is an important landscape feature.<br />We map where it hides.</h1>
+      <p class="lede">TITAN-Rivers is an international working group using thermal infrared imagery to locate cold-water refuges, guide restoration, and build the evidence base for climate-resilient river management.</p>
+      <div class="pills hero__pills">
+        <span class="pill pill--solid">Canada · USA · UK · France</span>
+        <span class="pill"><span class="pill__dot"></span>Thermal refuges</span>
+        <span class="pill"><span class="pill__dot"></span>Habitat restoration</span>
+        <span class="pill"><span class="pill__dot"></span>Open methods</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section B — Stats ===== -->
+  <section class="section--tight bg-paper">
+    <div class="container">
+      <div class="stats reveal">
+        <div class="stat"><div class="stat__num">4</div><div class="stat__label">Countries</div></div>
+        <div class="stat"><div class="stat__num">12+</div><div class="stat__label">Partner institutions</div></div>
+        <div class="stat"><div class="stat__num">100s</div><div class="stat__label">Rivers surveyed</div></div>
+        <div class="stat"><div class="stat__num">2023</div><div class="stat__label">Founded</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section C — Why it matters ===== -->
+  <section class="section bg-paper">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why it matters</span>
+        <h2 class="h2">Thermal refuges are where salmon survive warming rivers</h2>
+        <p class="lede">As rivers warm, cold-water patches fed by groundwater, tributaries, and seeps become survival habitat. Find them, protect them, and you protect the fish — but first you have to see them.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card reveal" style="--accent:var(--purple)">
+          <div class="card__accent"></div>
+          <span class="card__index">01</span>
+          <h3 class="h3">See the thermal landscape</h3>
+          <p>Helicopter and drone TIR surveys reveal cold-water patch location, extent, and connectivity across entire watersheds in a single flight.</p>
+        </article>
+        <article class="card reveal" style="--accent:var(--indigo)">
+          <div class="card__accent"></div>
+          <span class="card__index">02</span>
+          <h3 class="h3">Diagnose what is broken</h3>
+          <p>Distinguish functional from non-functional tributaries. Identify where thermal processes are intact and where intervention is needed.</p>
+        </article>
+        <article class="card reveal" style="--accent:var(--teal)">
+          <div class="card__accent"></div>
+          <span class="card__index">03</span>
+          <h3 class="h3">Prioritize action</h3>
+          <p>Rank restoration and enhancement opportunities by thermal value, habitat quality, and connectivity to drive investment where it matters most.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section D — Data map ===== -->
+  <section class="section bg-surface" data-screen-label="Home / Map">
+    <div class="container">
+      <div class="section-head reveal" style="margin-bottom:36px">
+        <span class="eyebrow">The survey map</span>
+        <h2 class="h2">Every cold-water survey, on one map</h2>
+        <p class="lede">Rivers surveyed across the Atlantic basin, color-coded by the partner network that flew them. Explore the full filterable dataset on the data map.</p>
+      </div>
+      <div class="map-shell reveal">
+        <div id="home-map" class="map-canvas"></div>
+        <div class="map-legend" id="home-legend">
+          <span class="legend-label-mono">Surveyed by</span>
+          <span class="legend-item" data-country="CA"><span class="legend-dot" style="background:#440154"></span>Canada</span>
+          <span class="legend-item" data-country="US"><span class="legend-dot" style="background:#31688e"></span>USA</span>
+          <span class="legend-item" data-country="UK"><span class="legend-dot" style="background:#21908d"></span>UK</span>
+          <span class="legend-item" data-country="FR"><span class="legend-dot" style="background:#35b779"></span>France</span>
+        </div>
+      </div>
+      <div style="margin-top:26px">
+        <a class="btn btn--outline" href="data-map.html">Open the full data map →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section E — Network / Partners ===== -->
+  <section class="section bg-paper">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">The network</span>
+        <h2 class="h2">A trans-Atlantic working group</h2>
+        <p class="lede">Government agencies, universities, Indigenous governments, and watershed councils sharing methods and data across four countries.</p>
+      </div>
+      <div style="margin-top:38px; display:flex; flex-direction:column; gap:6px">
+        <div class="partner-group reveal">
+          <div class="partner-group__head"><span class="partner-group__flag">🇨🇦</span><span class="partner-group__country">Canada</span><span class="partner-group__rule"></span><span class="partner-group__contacts"><a class="partner-contact" href="mailto:valerie.ouellet@rivertemperature.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>Valerie Ouellet</a></span></div>
+          <div class="chips">
+            <span class="chip"><span class="chip__dot" style="background:#440154"></span>Atlantic Salmon Federation</span>
+            <span class="chip"><span class="chip__dot" style="background:#440154"></span>INRS</span>
+            <span class="chip"><span class="chip__dot" style="background:#440154"></span>GINU</span>
+          </div>
+        </div>
+        <div class="partner-group reveal">
+          <div class="partner-group__head"><span class="partner-group__flag">🇺🇸</span><span class="partner-group__country">United States</span><span class="partner-group__rule"></span><span class="partner-group__contacts"><a class="partner-contact" href="mailto:valerie.ouellet@rivertemperature.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>Valerie Ouellet</a><a class="partner-contact" href="mailto:danielle.frechette@rivertemperature.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>Danielle Frechette</a></span></div>
+          <div class="chips">
+            <span class="chip"><span class="chip__dot" style="background:#31688e"></span>Atlantic Salmon Federation</span>
+            <span class="chip"><span class="chip__dot" style="background:#31688e"></span>NOAA</span>
+            <span class="chip"><span class="chip__dot" style="background:#31688e"></span>NRCS</span>
+            <span class="chip"><span class="chip__dot" style="background:#31688e"></span>University of Maine</span>
+            <span class="chip"><span class="chip__dot" style="background:#31688e"></span>USGS</span>
+            <span class="chip"><span class="chip__dot" style="background:#31688e"></span>Penobscot Nation</span>
+          </div>
+        </div>
+        <div class="partner-group reveal">
+          <div class="partner-group__head"><span class="partner-group__flag">🇬🇧</span><span class="partner-group__country">United Kingdom</span><span class="partner-group__rule"></span><span class="partner-group__contacts"><a class="partner-contact" href="mailto:steve.dugdale@rivertemperature.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>Steve Dugdale</a></span></div>
+          <div class="chips">
+            <span class="chip"><span class="chip__dot" style="background:#21908d"></span>University of Nottingham</span>
+          </div>
+        </div>
+        <div class="partner-group reveal">
+          <div class="partner-group__head"><span class="partner-group__flag">🇫🇷</span><span class="partner-group__country">France</span><span class="partner-group__rule"></span><span class="partner-group__contacts"><a class="partner-contact" href="mailto:baptiste.marteau@rivertemperature.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>Baptiste Marteau</a></span></div>
+          <div class="chips">
+            <span class="chip"><span class="chip__dot" style="background:#35b779"></span>Université Rennes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section F — Resources ===== -->
+  <section class="section bg-surface">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Resources</span>
+        <h2 class="h2">Protocols, workshops, and data — open</h2>
+        <p class="lede">Everything the network produces is shared so others can run their own surveys to the same standard.</p>
+      </div>
+      <div class="resource-list">
+        <a class="resource reveal" href="resources.html">
+          <span class="resource__icon" style="background:var(--tint-teal); color:var(--teal)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+          </span>
+          <span><span class="resource__title">TIR field protocol — helicopter and drone</span><span class="resource__meta">Flight parameters · calibration · logger placement</span></span>
+          <span class="resource__action">Download →</span>
+        </a>
+        <a class="resource reveal" href="resources.html">
+          <span class="resource__icon" style="background:var(--tint-purple); color:var(--purple)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>
+          </span>
+          <span><span class="resource__title">Cold-water patch classification guide</span><span class="resource__meta">Functional vs non-functional features · data processing</span></span>
+          <span class="resource__action">Download →</span>
+        </a>
+        <a class="resource reveal" href="resources.html">
+          <span class="resource__icon" style="background:var(--tint-indigo); color:var(--indigo)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </span>
+          <span><span class="resource__title">Workshop 1 materials — TIR 101 (Maine, August 2024)</span><span class="resource__meta">Slides · exercises · case studies</span></span>
+          <span class="resource__action">Download →</span>
+        </a>
+        <a class="resource reveal" href="resources.html">
+          <span class="resource__icon" style="background:var(--tint-indigo); color:var(--indigo)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </span>
+          <span><span class="resource__title">Workshop 2 materials — Fredericton 2025</span><span class="resource__meta">Slides · exercises · case studies</span></span>
+          <span class="resource__action">Download →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section G — CTA bar ===== -->
+  <section class="section cta">
+    <div class="container cta__inner reveal">
+      <h2 class="h2">Working on thermal imagery of rivers?</h2>
+      <p>Whether you fly TIR surveys, manage a watershed, or fund restoration — there's a place for you in the network.</p>
+      <a class="btn btn--yellow" href="join.html">Get in touch</a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="assets/markers.js"></script>
+<script src="assets/site.js"></script>
+<script>
+  (function () {
+    function init() {
+      if (!window.L || !document.getElementById("home-map")) return;
+      var map = window.TITAN_RIVERS.render("home-map", { zoom: 3, center: [50, -35], compact: true });
+      window.TITAN_RIVERS.bindLegend(map, document.getElementById("home-legend"));
+    }
+    if (document.readyState !== "loading") init();
+    else document.addEventListener("DOMContentLoaded", init);
+  })();
+</script>
+<div id="tweaks-root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="assets/tweaks-panel.jsx"></script>
+<script type="text/babel" src="assets/tweaks-app.jsx"></script>
+</body>
+</html>

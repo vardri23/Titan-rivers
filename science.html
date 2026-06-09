@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Science — TITAN-Rivers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero" data-screen-label="Science / Hero">
+    <div class="container page-hero__inner">
+      <span class="eyebrow">Science</span>
+      <h1>What the thermal imagery is telling us</h1>
+      <p>Case studies from surveyed rivers — what we found in the imagery, what it means for the fish, and the conservation action it points to.</p>
+    </div>
+  </section>
+
+  <section class="section bg-paper">
+    <div class="container">
+      <div class="stack">
+
+        <article class="case reveal">
+          <div class="case__media ph"><span class="ph__tag">TIR mosaic — Narraguagus</span></div>
+          <div class="case__body">
+            <span class="case__tag" style="background:var(--indigo)">🇺🇸 USA · Narraguagus</span>
+            <h3 class="h3">Tributary plumes carry the river's coldest water</h3>
+            <div class="case__grid">
+              <div><h4>What we found</h4><p>A handful of tributary confluences held water 4–6 °C colder than the mainstem during the August heat window.</p></div>
+              <div><h4>What it means</h4><p>These plumes are the refuges adult salmon hold in. Their value is disproportionate to their size.</p></div>
+              <div><h4>Conservation action</h4><p>Protect riparian shade on the contributing tributaries; prioritize them in flow and temperature monitoring.</p></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case__media ph"><span class="ph__tag">TIR mosaic — Restigouche</span></div>
+          <div class="case__body">
+            <span class="case__tag" style="background:var(--purple)">🇨🇦 Canada · Restigouche</span>
+            <h3 class="h3">Functional vs. non-functional cold inputs</h3>
+            <div class="case__grid">
+              <div><h4>What we found</h4><p>Several mapped "cold" tributaries were thermally disconnected — cold at the mouth but not reaching holding habitat.</p></div>
+              <div><h4>What it means</h4><p>Not every cold input is a refuge. Connectivity and depth decide whether fish can actually use it.</p></div>
+              <div><h4>Conservation action</h4><p>Re-grade confluences and remove barriers so cold water reaches pools fish occupy.</p></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case__media ph"><span class="ph__tag">TIR mosaic — Sélune</span></div>
+          <div class="case__body">
+            <span class="case__tag" style="background:var(--green)">🇫🇷 France · Sélune</span>
+            <h3 class="h3">Thermal recovery after dam removal</h3>
+            <div class="case__grid">
+              <div><h4>What we found</h4><p>Post-removal surveys show new groundwater seeps emerging where the reservoir footprint used to be.</p></div>
+              <div><h4>What it means</h4><p>Restoring a free-flowing reach can regenerate cold-water processes, not just sediment and passage.</p></div>
+              <div><h4>Conservation action</h4><p>Build thermal monitoring into restoration baselines so recovery is measured, not assumed.</p></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="container cta__inner reveal">
+      <h2 class="h2">Surveying a river we should feature?</h2>
+      <p>We're always looking for new case studies that sharpen the picture of thermal refuge science.</p>
+      <a class="btn btn--yellow" href="join.html">Get in touch</a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/site.js"></script>
+<div id="tweaks-root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="assets/tweaks-panel.jsx"></script>
+<script type="text/babel" src="assets/tweaks-app.jsx"></script>
+</body>
+</html>

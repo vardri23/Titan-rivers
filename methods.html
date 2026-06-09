@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Methods — TITAN-Rivers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero" data-screen-label="Methods / Hero">
+    <div class="container page-hero__inner">
+      <span class="eyebrow">Methods</span>
+      <h1>How we acquire and process thermal imagery</h1>
+      <p>The shared protocol that lets surveys from four countries be compared on the same footing — from platform selection through cold-water patch classification.</p>
+    </div>
+  </section>
+
+  <!-- Acquisition platforms -->
+  <section class="section bg-paper">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Acquisition</span>
+        <h2 class="h2">Three platforms, one calibrated standard</h2>
+        <p class="lede">We match the platform to the question — resolution and extent trade off against each other — and calibrate every survey against in-stream loggers.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card reveal" style="--accent:var(--purple)">
+          <div class="card__accent"></div>
+          <span class="card__index">Helicopter</span>
+          <h3 class="h3">Watershed-scale TIR</h3>
+          <p>Whole-mainstem coverage in a single flight. Best for locating refuges and mapping connectivity across long reaches.</p>
+        </article>
+        <article class="card reveal" style="--accent:var(--indigo)">
+          <div class="card__accent"></div>
+          <span class="card__index">Drone</span>
+          <h3 class="h3">High-resolution reach detail</h3>
+          <p>Centimetre-scale imagery of confluences and seeps. Best for diagnosing whether a cold input is functional.</p>
+        </article>
+        <article class="card reveal" style="--accent:var(--teal)">
+          <div class="card__accent"></div>
+          <span class="card__index">Satellite</span>
+          <h3 class="h3">Regional screening</h3>
+          <p>Coarse thermal context across many watersheds. Best for prioritizing where to fly the higher-resolution platforms.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Processing steps -->
+  <section class="section bg-surface">
+    <div class="container">
+      <div class="two-col" style="align-items:start">
+        <div class="reveal" style="position:sticky; top:96px">
+          <span class="eyebrow">Processing pipeline</span>
+          <h2 class="h2" style="margin-top:16px">From raw radiance to a refuge map</h2>
+          <p class="lede" style="margin-top:16px">Every survey moves through the same five steps so results stay comparable across the network.</p>
+        </div>
+        <div class="steps reveal">
+          <div class="step" style="--accent:var(--purple)">
+            <span class="step__num"></span>
+            <div><h3 class="h3">Calibrate</h3><p>Tie radiometric temperature to synchronized in-stream loggers; correct for atmospheric and emissivity effects.</p></div>
+          </div>
+          <div class="step" style="--accent:var(--indigo)">
+            <span class="step__num"></span>
+            <div><h3 class="h3">Mosaic &amp; georeference</h3><p>Stitch the flight into a continuous, mapped thermal surface aligned to the river centreline.</p></div>
+          </div>
+          <div class="step" style="--accent:var(--teal)">
+            <span class="step__num"></span>
+            <div><h3 class="h3">Extract patches</h3><p>Delineate cold-water patches against the local mainstem temperature, recording extent and intensity.</p></div>
+          </div>
+          <div class="step" style="--accent:var(--green)">
+            <span class="step__num"></span>
+            <div><h3 class="h3">Classify</h3><p>Label each patch functional or non-functional based on connectivity, depth, and persistence.</p></div>
+          </div>
+          <div class="step" style="--accent:#b5a300">
+            <span class="step__num"></span>
+            <div><h3 class="h3">Publish</h3><p>Add the survey to the shared data map with institution attribution and survey metadata.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="container cta__inner reveal">
+      <h2 class="h2">Want the full protocol documents?</h2>
+      <p>Flight parameters, calibration sheets, and the classification guide are all on the resources page.</p>
+      <a class="btn btn--yellow" href="resources.html">Browse resources</a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/site.js"></script>
+<div id="tweaks-root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="assets/tweaks-panel.jsx"></script>
+<script type="text/babel" src="assets/tweaks-app.jsx"></script>
+</body>
+</html>
